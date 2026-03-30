@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>My Browser Pro</title>
+
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Arial;text-align:center;background:#f1f3f4;margin:0}
+.top{display:flex;justify-content:space-between;padding:10px;background:white}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid #ccc;cursor:pointer}
+.logo{font-size:40px;margin-top:60px}
+.search input{width:60%;padding:12px;border-radius:20px;border:1px solid #ccc}
+.grid a{display:inline-block;margin:10px}
+.grid img{width:50px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0008}
+.box{background:white;padding:20px;margin:100px auto;width:300px;border-radius:10px}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+<div id="user">Guest</div>
+<button class="btn" onclick="openLogin()">Login</button>
+</div>
+
+<div class="logo">🔵 My Browser Pro</div>
+
+<div class="search">
+<form action="https://www.google.com/search">
+<input name="q" placeholder="Search Google">
+</form>
+</div>
+
+<div class="grid">
+<a href="https://youtube.com"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"></a>
+<a href="https://whatsapp.com"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"></a>
+</div>
+
+<div class="modal" id="modal">
+<div class="box">
+<h3>Login</h3>
+<input id="name" placeholder="Your name"><br><br>
+<button onclick="save()">Save</button>
+<button onclick="closeLogin()">Close</button>
+</div>
+</div>
+
+<script>
+function openLogin(){document.getElementById('modal').style.display='block'}
+function closeLogin(){document.getElementById('modal').style.display='none'}
+
+function save(){
+let name=document.getElementById('name').value;
+localStorage.setItem('user',name);
+document.getElementById('user').innerText=name;
+closeLogin();
+}
+
+let u=localStorage.getItem('user');
+if(u){document.getElementById('user').innerText=u;}
+</script>
+
+</body>
+</html>

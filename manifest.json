@@ -1,0 +1,11 @@
+{
+"name":"My Browser Pro",
+"short_name":"BrowserPro",
+"start_url":".",
+"display":"standalone",
+"background_color":"#ffffff",
+"theme_color":"#4285f4",
+"icons":[
+{"src":"icon.png","sizes":"512x512","type":"image/png"}
+]
+}
